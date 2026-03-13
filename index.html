@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>39 Days of Us! ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+        body { background: #0f0f0f; color: white; font-family: 'Poppins', sans-serif; text-align: center; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .card { background: #1a1a1a; padding: 30px; border-radius: 20px; border: 2px solid #ff4d6d; box-shadow: 0 0 20px rgba(255, 77, 109, 0.3); max-width: 80%; }
+        h1 { color: #ff4d6d; font-size: 1.5rem; }
+        #daily-message { font-size: 1.2rem; margin: 20px 0; min-height: 80px; font-style: italic; }
+        .day-tag { background: #ff4d6d; padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; }
+        .heart { font-size: 50px; animation: beat 1s infinite; margin-top: 10px; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="countdown-area">
+            <div class="day-tag" id="day-count">Day #1</div>
+            <h1 id="title">Reason why you're special! ✨</h1>
+            <p id="daily-message">Loading today's secret...</p>
+            <div class="heart">❤️</div>
+        </div>
+        
+        <div id="bday-area" style="display:none;">
+            <div class="heart" style="font-size: 80px;">🎂</div>
+            <h1 style="font-size: 3rem; color: #ff4d6d;">Meri Jan Ka Bdy! ❤️</h1>
+            <p style="font-size: 1.5rem;">Happy Birthday to my most favorite person! 🥳🔥</p>
+        </div>
+    </div>
+
+    <script>
+        const messages = {
+            "2026-03-14": "Tum meri life ki sabse best coding error ho—jisne sab sahi kar diya! 😂",
+            "2026-03-15": "Dost toh boht hain, par tere jaisa namuna koi nahi. Stay original! ✨",
+            "2026-03-16": "Today's reminder: You are stronger than you think. Keep going! 💪",
+            "2026-03-17": "A smile looks good on you. Muskurao, aaj ka din acha hoga! 😊",
+            "2026-03-18": "Shukriya meri bak-bak bardasht karne ke liye! Love you dost. ❤️",
+            "2026-03-19": "If you're bored, just remember our stupidest memory together! 😂",
+            "2026-03-20": "You're the person I can always count on. No matter what. 🤝",
+            "2026-03-21": "Life is better with a friend like you. Facts! 🔥",
+            "2026-03-22": "Aaj ka din boht khaas hai, kyunke bdy mein 1 mahina reh gaya! ⏳",
+            "2026-03-23": "Don't stress over anything today. Tension lene ka nahi, dene ka! 😎",
+            "2026-03-24": "You are a rockstar in your own way. Keep shining! 🌟",
+            "2026-03-25": "Hamesha yaad rakhna, main hamesha tere saath hoon. Always. 🤜🤛",
+            "2026-03-26": "Agar aaj mood off hai, to ek chocolate khao aur chill karo! 🍫",
+            "2026-03-27": "Humaari dosti ek aise loop ki tarah hai jo kabhi khatam nahi hogi! ♾️",
+            "2026-03-28": "You're not just a friend, you're family. ❤️",
+            "2026-03-29": "Keep chasing your dreams, I'll be there to cheer you on! 📣",
+            "2026-03-30": "Thanks for being the person I can share my secrets with. 🤫",
+            "2026-03-31": "March khatam, ab asli countdown shuru! Taiyar ho? ✨",
+            "2026-04-01": "April Fool mat banna, bas mere bdy gift ki tayari karo! 😂",
+            "2026-04-02": "You have a heart of gold. Kabhi change mat hona. ✨",
+            "2026-04-03": "I'm so lucky to have met you in this lifetime. ❤️",
+            "2026-04-04": "Dosti ka doosra naam tum ho! Stay blessed. 🙌",
+            "2026-04-05": "Aj ka din sirf apne liye jiyo. You deserve it! 🌈",
+            "2026-04-06": "Memories with you are my favorite kind of memories. 📸",
+            "2026-04-07": "You're the logic to my messy code. Balanced! 💻",
+            "2026-04-08": "Two weeks to go! Dil ki dharkan barh rahi hai? 💓",
+            "2026-04-09": "You are capable of amazing things. Believe it! ✨",
+            "2026-04-10": "Bas thora sa intezar aur... The best is yet to come! ⏳",
+            "2026-04-11": "Smile more, it confuses people who hate you! 😉",
+            "2026-04-12": "Hamesha khush raho, tumhari hansi sabse pyari hai. 😊",
+            "2026-04-13": "Ten days left! Surprise ki tayari pakki hai? 🎁",
+            "2026-04-14": "Dosti humaari purani, par baatein hamesha nayi! 🗣️",
+            "2026-04-15": "You make the world a better place just by being in it. 🌍",
+            "2026-04-16": "If you feel down, remember I'm just a call away. 📞",
+            "2026-04-17": "Panch din reh gaye! Can't keep calm! 🥳",
+            "2026-04-18": "You are the best version of yourself today. Proud of you! 👏",
+            "2026-04-19": "Almost there... countdown humara sabse hit hai! 🚀",
+            "2026-04-20": "Kal ka din chhor kar... parso hungama hoga! 🔥",
+            "2026-04-21": "Last day of being this age! Enjoy every second! 🕒",
+            "2026-04-22": "PARTY TIME! Meri jan ka bdy aa gaya! 🎉🥳"
+        };
+
+        function checkDay() {
+            const today = new Date().toISOString().split('T')[0];
+            const bdayDate = "2026-04-22";
+
+            if (today >= bdayDate) {
+                document.getElementById('countdown-area').style.display = 'none';
+                document.getElementById('bday-area').style.display = 'block';
+            } else if (messages[today]) {
+                document.getElementById('daily-message').innerText = messages[today];
+                const dayNum = Object.keys(messages).indexOf(today) + 1;
+                document.getElementById('day-count').innerText = "Day #" + dayNum;
+            } else {
+                document.getElementById('daily-message').innerText = "Abhi waqt hai, sabar ka phal meetha hota hai! 😉";
+            }
+        }
+
+        checkDay();
+    </script>
+</body>
+</html>
